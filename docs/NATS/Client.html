@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Crystal Docs 1.18.2">
-<meta name="crystal_docs.project_version" content="1.7.2">
+<meta name="crystal_docs.project_version" content="1.7.3">
 <meta name="crystal_docs.project_name" content="nats">
 
 
@@ -14,7 +14,7 @@
 <script type="text/javascript" src="../js/doc.js"></script>
 
   <meta name="repository-name" content="nats">
-  <title>NATS::Client - nats 1.7.2</title>
+  <title>NATS::Client - nats 1.7.3</title>
   <script type="text/javascript">
     CrystalDocs.base_path = "../";
   </script>
@@ -45,7 +45,7 @@
       </h1>
 
       <span class="project-version">
-        1.7.2
+        1.7.3
       </span>
     </div>
   </div>
@@ -820,42 +820,42 @@ servers.</p>
   </h2>
   
     
-      <a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/counter.cr#L107" target="_blank">
+      <a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/counter.cr#L107" target="_blank">
         counter.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/jetstream.cr#L13" target="_blank">
+      <a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/jetstream.cr#L13" target="_blank">
         jetstream.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/kv.cr#L814" target="_blank">
+      <a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/kv.cr#L814" target="_blank">
         kv.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L56" target="_blank">
+      <a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L56" target="_blank">
         nats.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/objects.cr#L437" target="_blank">
+      <a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/objects.cr#L437" target="_blank">
         objects.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/services.cr#L375" target="_blank">
+      <a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/services.cr#L375" target="_blank">
         services.cr
       </a>
     
@@ -963,6 +963,8 @@ until the connection is re-established.</p>
     
       <li class="entry-summary">
         <a href="#drain-instance-method" class="signature"><strong>#drain</strong></a>
+        
+          <div class="summary"><p>Unsubscribe from all subjects, then wait for messages we've already received (sitting in our buffers) to be processed.</p></div>
         
       </li>
     
@@ -1229,7 +1231,7 @@ until the connection is re-established.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L164" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L167" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1255,7 +1257,7 @@ until the connection is re-established.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L184" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L187" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1271,7 +1273,7 @@ until the connection is re-established.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L138" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L141" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1313,7 +1315,7 @@ reconnect is discarded and the client stops trying to reconnect.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L1152" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L1169" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1329,7 +1331,7 @@ reconnect is discarded and the client stops trying to reconnect.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/counter.cr#L108" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/counter.cr#L108" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1342,10 +1344,16 @@ reconnect is discarded and the client stops trying to reconnect.</p>
         <a class="method-permalink" href="#drain-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Unsubscribe from all subjects, then wait for messages we've already
+received (sitting in our buffers) to be processed.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L916" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L921" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1371,7 +1379,7 @@ within the <code>timeout</code>.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L938" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L955" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1394,7 +1402,7 @@ data is sent as soon as the client reconnects.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L958" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L975" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1416,7 +1424,7 @@ the NATS server.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/jetstream.cr#L16" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/jetstream.cr#L16" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1439,7 +1447,7 @@ the NATS server.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/kv.cr#L818" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/kv.cr#L818" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1455,7 +1463,7 @@ the NATS server.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L131" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L134" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1471,7 +1479,7 @@ the NATS server.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/objects.cr#L438" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/objects.cr#L438" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1495,7 +1503,7 @@ nats.on_disconnect { <span class="t">Datadog</span>.metrics.increment <span clas
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L1197" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L1214" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1519,7 +1527,7 @@ nats.on_error { <span class="o">|</span>error<span class="o">|</span> <span clas
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L1184" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L1201" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1546,7 +1554,7 @@ nats.on_lame_duck_mode { <span class="t">Log</span>.info { <span class="s">&quot
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L1226" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L1243" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1569,7 +1577,7 @@ nats.on_ping { <span class="t">Datadog</span>.metrics.increment <span class="s">
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L1238" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L1255" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1593,7 +1601,7 @@ nats.on_pong { <span class="t">Datadog</span>.metrics.increment <span class="s">
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L1251" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L1268" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1617,7 +1625,7 @@ nats.on_reconnect { <span class="t">Datadog</span>.metrics.increment <span class
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L1210" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L1227" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1633,7 +1641,7 @@ nats.on_reconnect { <span class="t">Datadog</span>.metrics.increment <span class
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L968" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L985" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1683,7 +1691,7 @@ nats.publish orders_subject, order.to_json, headers: <span class="t">NATS</span>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L860" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L863" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1734,7 +1742,7 @@ nats.publish orders_subject, order.to_json, headers: <span class="t">NATS</span>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L823" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L826" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1765,7 +1773,7 @@ request/reply messaging model.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L743" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L746" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1794,7 +1802,7 @@ the <code>timeout</code> elapses, <code>nil</code> is returned.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L443" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L446" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1817,7 +1825,7 @@ the block.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L695" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L698" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1842,7 +1850,7 @@ a <code>nil</code> response.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L543" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L546" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1870,7 +1878,7 @@ received before the <code>timeout</code> elapses, only those will be returned.</
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L489" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L492" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1898,7 +1906,7 @@ without receiving any messages. If no replies are received before the
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L597" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L600" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1933,7 +1941,7 @@ send all of your replies and then send an <em>additional</em> sentinel message.<
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L656" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L659" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1949,7 +1957,7 @@ send all of your replies and then send an <em>additional</em> sentinel message.<
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L135" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L138" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1965,7 +1973,7 @@ send all of your replies and then send an <em>additional</em> sentinel message.<
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/services.cr#L376" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/services.cr#L376" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1986,7 +1994,7 @@ send all of your replies and then send an <em>additional</em> sentinel message.<
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L134" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L137" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2018,7 +2026,7 @@ nats.subscribe <span class="s">&quot;orders.created&quot;</span> <span class="k"
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L340" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L343" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2039,7 +2047,7 @@ nats.subscribe <span class="s">&quot;orders.created&quot;</span> <span class="k"
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L399" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L402" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2071,7 +2079,7 @@ spawn <span class="k">do</span>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L394" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L397" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2087,7 +2095,7 @@ spawn <span class="k">do</span>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L1277" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L1294" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2103,7 +2111,7 @@ spawn <span class="k">do</span>
       <br/>
       <div>
         
-          [<a href="https://github.com/jgaskins/nats/blob/v1.7.2/src/nats.cr#L1285" target="_blank">View source</a>]
+          [<a href="https://github.com/jgaskins/nats/blob/v1.7.3/src/nats.cr#L1302" target="_blank">View source</a>]
         
       </div>
     </div>
