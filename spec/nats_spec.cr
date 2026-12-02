@@ -480,6 +480,28 @@ describe NATS do
     greeting.should eq "hi 9"
   end
 
+  it "lets subscription handlers make requests while draining" do
+    n = NATS::Client.new
+    subject = UUID.random.to_s
+    nats.subscribe("#{subject}.echo") { |msg| nats.reply msg, msg.body }
+    nats.flush
+
+    started = Channel(Nil).new
+    response = nil
+    n.subscribe("#{subject}.trigger") do |msg|
+      started.send nil
+      response = n.request("#{subject}.echo", "hello")
+    end
+    n.publish "#{subject}.trigger"
+    started.receive
+
+    start = Time.instant
+    n.close
+
+    response.try(&.data_string).should eq "hello"
+    start.elapsed.should be < 1.second
+  end
+
   it "connects to a server using NKeys" do
     port = rand(50_000..60_000)
     subject = UUID.random.to_s

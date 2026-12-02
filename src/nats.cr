@@ -124,6 +124,9 @@ module NATS
     @connected_at : Time::Instant?
     @inbox_prefix = "_INBOX.#{Random::Secure.hex}"
     @inbox_handlers = {} of String => Proc(Message, Nil)
+    # Subscription that receives replies for all requests made by this client.
+    # It's a special case for subscriptions and needs to be closed last.
+    @inbox_subscription : Subscription?
     # Servers the cluster told us about via `connect_urls`. These are tried
     # alongside the configured `@servers`, which we never overwrite so that
     # they remain available as a fallback.
@@ -207,7 +210,7 @@ module NATS
 
       inbox_subject = "#{@inbox_prefix}.>"
       LOG.trace { "Subscribing to inbox: #{inbox_subject}" }
-      subscribe inbox_subject do |msg|
+      @inbox_subscription = subscribe inbox_subject do |msg|
         if handler = get_handler(msg.subject)
           handler.call msg
         end
@@ -913,12 +916,18 @@ module NATS
       end
     end
 
+    # Unsubscribe from all subjects, then wait for messages we've already
+    # received (sitting in our buffers) to be processed.
     def drain
       flush
 
       # Snapshot the list of subscriptions because we're about to remove them
       # from the hash
+      inbox_subscription = @inbox_subscription
       subscriptions = @subscriptions.values
+      # The inbox needs to be the the last thing we unsubscribe from, so we do
+      # it on its own.
+      subscriptions.delete inbox_subscription
 
       # Make sure we don't get any new messages
       subscriptions.each { |subscription| unsubscribe subscription.sid }
@@ -927,6 +936,14 @@ module NATS
       # Run through the snapshot of subscriptions we took above and wait until
       # we process all of the messages in memory.
       subscriptions.each(&.drain)
+
+      # None that the inbox subscription has outlived all others, we can finally
+      # close it.
+      if inbox_subscription
+        unsubscribe inbox_subscription.sid
+        flush
+        inbox_subscription.drain
+      end
     end
 
     # Flush the client's output buffer over the wire and wait for the server to
