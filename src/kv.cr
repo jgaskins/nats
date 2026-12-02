@@ -7,8 +7,7 @@ require "./jetstream/pub_ack"
 require "./jetstream/error_response"
 
 module NATS
-  # `NATS::KV` is an experimental interface to the NATS server's experimental KV
-  # feature.
+  # `NATS::KV` is an interface to the NATS server's KV feature.
   #
   # To use KV:
   #
@@ -22,11 +21,11 @@ module NATS
   # kv.create_bucket(bucket)
   # kv.put bucket, "key", "value"
   #
-  # msg = kv.get(bucket, "key").try(&.value)
-  # String.new(msg.data) # => "value"
-  # msg.seq              # => 1
+  # if msg = kv.get(bucket, "key")
+  #   msg.value_string # => "value"
+  #   msg.revision     # => 1
+  # end
   # ```
-  @[Experimental("NATS KV support is experimental and subject to change as NATS support for it changes")]
   module KV
     class Error < ::NATS::Error
     end

@@ -43,7 +43,7 @@ module NATS::JetStream
       end
 
       if response = @nats.request "$JS.API.STREAM.CREATE.#{config.name}", config.to_json
-        case parsed = (Stream | ErrorResponse).from_json String.new(response.body)
+        case parsed = (Stream | ErrorResponse).from_json response.data_string
         in ErrorResponse
           raise Error.new("#{parsed.error.description} (#{parsed.error.code})")
         in Stream
@@ -75,7 +75,7 @@ module NATS::JetStream
     # `update(name, **changes)` overload instead.
     def update(config : StreamConfig) : Stream
       if response = @nats.request "$JS.API.STREAM.UPDATE.#{config.name}", config.to_json
-        case parsed = (Stream | ErrorResponse).from_json String.new(response.body)
+        case parsed = (Stream | ErrorResponse).from_json response.data_string
         in ErrorResponse
           raise Error.new("#{parsed.error.description} (#{parsed.error.code})")
         in Stream
@@ -92,7 +92,7 @@ module NATS::JetStream
 
       if response = @nats.request "$JS.API.STREAM.LIST", body
         StreamListResponse.new @nats.jetstream,
-          json: JSON::PullParser.new(String.new(response.body)),
+          json: JSON::PullParser.new(response.data_string),
           subject: subject
       else
         raise Error.new("Did not receive a response from NATS JetStream")
@@ -114,7 +114,7 @@ module NATS::JetStream
     # Get the current state of the stream with the given `name`
     def info(name : String) : Stream?
       if response = @nats.request "$JS.API.STREAM.INFO.#{name}"
-        case parsed = (Stream | ErrorResponse).from_json(String.new(response.body))
+        case parsed = (Stream | ErrorResponse).from_json(response.data_string)
         in Stream
           parsed
         in ErrorResponse
@@ -149,7 +149,7 @@ module NATS::JetStream
 
     protected def get_msg(stream : String, params)
       if response = @nats.request "$JS.API.STREAM.MSG.GET.#{stream}", params.to_json
-        case parsed = (StreamGetMsgResponse | ErrorResponse).from_json String.new(response.body)
+        case parsed = (StreamGetMsgResponse | ErrorResponse).from_json response.data_string
         in StreamGetMsgResponse
           parsed
         in ErrorResponse
@@ -212,17 +212,6 @@ module NATS::JetStream
         else
           raise Error.new("Unexpected response to NATS::JetStream::Streams#direct_get (missing headers) - #{response.inspect}")
         end
-
-        # case parsed = (StreamGetMsgResponse | ErrorResponse).from_json String.new(response.body)
-        # in StreamGetMsgResponse
-        #   parsed
-        # in ErrorResponse
-        #   if parsed.error.err_code.no_message_found?
-        #     nil # No message
-        #   else
-        #     raise Error.new(parsed.error.description)
-        #   end
-        # end
       else
         raise Error.new("Did not receive a response when getting message from stream #{stream.inspect} with options #{params}")
       end
@@ -230,7 +219,7 @@ module NATS::JetStream
 
     def purge(stream : String, subject : String) : Int64
       if response = @nats.request("$JS.API.STREAM.PURGE.#{stream}", {filter: subject}.to_json)
-        case parsed = (PurgeStreamResponse | ErrorResponse).from_json String.new(response.body)
+        case parsed = (PurgeStreamResponse | ErrorResponse).from_json response.data_string
         in PurgeStreamResponse
           parsed.purged
         in ErrorResponse

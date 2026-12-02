@@ -12,7 +12,7 @@ describe NATS do
     string = ""
 
     nats.subscribe subject do |msg|
-      string = String.new(msg.body)
+      string = msg.data_string
     end
 
     nats.publish subject, "foo"
@@ -54,13 +54,13 @@ describe NATS do
 
     nats.subscribe subject do |msg|
       headers = msg.headers
-      body = msg.body
+      body = msg.data_string
     end
 
     nats.publish subject, "asdf", headers: NATS::Message::Headers{"foo" => "bar"}
     nats.flush
 
-    String.new(body).should eq "asdf"
+    body.should eq "asdf"
     headers.should eq NATS::Message::Headers{"foo" => "bar"}
   end
 
@@ -108,14 +108,14 @@ describe NATS do
 
     nats.subscribe subject do |msg|
       headers = msg.headers
-      body = msg.body
+      body = msg.data_string
       reply_to = msg.reply_to
     end
 
     nats.publish subject, "asdf", reply_to: "my-reply-to", headers: NATS::Message::Headers{"foo" => "bar"}
     nats.flush
 
-    String.new(body).should eq "asdf"
+    body.should eq "asdf"
     reply_to.should eq "my-reply-to"
     headers.should eq NATS::Message::Headers{"foo" => "bar"}
   end
@@ -155,11 +155,11 @@ describe NATS do
     subject = "temp.#{UUID.random}"
 
     nats.subscribe subject do |msg|
-      nats.reply msg, String.new(msg.body).upcase
+      nats.reply msg, msg.data_string.upcase
     end
 
     if response = nats.request(subject, "foo")
-      response.body.should eq "FOO".to_slice
+      response.data_string.should eq "FOO"
     else
       raise "No response received"
     end
@@ -337,7 +337,7 @@ describe NATS do
     # Echoing requests back to their requesters
     nats.subscribe subject do |msg|
       sleep rand.microseconds
-      nats.reply msg, msg.body
+      nats.reply msg, msg.data
     end
 
     channel = Channel(Nil).new
@@ -345,7 +345,7 @@ describe NATS do
     100.times do |i|
       spawn do
         if response = nats.request(subject, i.to_s)
-          replies[i] = String.new(response.body).to_i
+          replies[i] = response.data_string.to_i
         end
       ensure
         channel.send nil
@@ -368,7 +368,7 @@ describe NATS do
     response = nats.request(subject, "") || raise "no response"
     # We have no guarantee which subscriber responds first, so we'll just make
     # sure that *one* of them did.
-    (0...10).should contain String.new(response.body).to_i
+    (0...10).should contain response.data_string.to_i
   end
 
   it "receives a single reply when requested asynchronously with a block" do
@@ -409,14 +409,14 @@ describe NATS do
     data = nil
 
     nats.subscribe subject do |msg|
-      data = msg.body
+      data = msg.data_string
     end
     sleep 100.milliseconds # Allow for reconnect
 
     nats.publish subject, "yep"
     nats.flush
 
-    data.should eq "yep".to_slice
+    data.should eq "yep"
   end
 
   it "buffers data after a disconnect and sends it upon reconnection" do
@@ -424,7 +424,7 @@ describe NATS do
     data = nil
 
     nats.subscribe subject do |msg|
-      data = msg.body
+      data = msg.data_string
     end
     nats.@socket.close     # OOPS WE BROKE THE INTERNET
     sleep 100.milliseconds # Allow time to reconnect
@@ -432,7 +432,7 @@ describe NATS do
     nats.publish subject, "yep"
     nats.flush
 
-    data.should eq "yep".to_slice
+    data.should eq "yep"
   end
 
   it "drains subscriptions" do
@@ -442,10 +442,10 @@ describe NATS do
       second = UUID.random.to_s
       msgs = Hash(String, Array(String)).new { |h, k| h[k] = [] of String }
       n.subscribe first do |msg|
-        msgs[first] << String.new(msg.body)
+        msgs[first] << msg.data_string
       end
       n.subscribe second do |msg|
-        msgs[second] << String.new(msg.body)
+        msgs[second] << msg.data_string
       end
       n.publish first, "one"
       n.publish first, "two"
@@ -469,7 +469,7 @@ describe NATS do
     greeting = nil
     n.subscribe(subject) do |msg|
       sleep 1.millisecond
-      greeting = String.new(msg.body)
+      greeting = msg.data_string
     end
     n.flush
     10.times { |i| n.publish subject, "hi #{i}" }
@@ -483,7 +483,7 @@ describe NATS do
   it "lets subscription handlers make requests while draining" do
     n = NATS::Client.new
     subject = UUID.random.to_s
-    nats.subscribe("#{subject}.echo") { |msg| nats.reply msg, msg.body }
+    nats.subscribe("#{subject}.echo") { |msg| nats.reply msg, msg.data }
     nats.flush
 
     started = Channel(Nil).new
@@ -507,10 +507,10 @@ describe NATS do
     subject = UUID.random.to_s
 
     run_nats_on port, config: "nats_nkeys" do |client|
-      client.subscribe(subject) { |msg| client.reply msg, String.new(msg.body).upcase }
+      client.subscribe(subject) { |msg| client.reply msg, msg.data_string.upcase }
 
       response = client.request(subject, "hello").not_nil!
-      response.body.should eq "HELLO".to_slice
+      response.data_string.should eq "HELLO"
     end
   end
 

@@ -335,7 +335,7 @@ module NATS
     #
     # nats = NATS::Client.new
     # nats.subscribe "orders.created" do |msg|
-    #   order = Order.from_json(String.new(msg.body))
+    #   order = Order.from_json(msg.data_string)
     #
     #   # ...
     # end
@@ -438,7 +438,7 @@ module NATS
     #
     # ```
     # if order_response = nats.request("orders.info.#{order_id}")
-    #   response << Order.from_json(String.new(order_response.body))
+    #   response << Order.from_json(order_response.data_string)
     # else
     #   response.status = :service_unavailable
     # end
@@ -465,7 +465,7 @@ module NATS
         select
         when msg = channel.receive?
           if msg
-            unless msg.body.empty? && msg.headers.try(&.["Status"]?) == "503"
+            unless msg.data.empty? && msg.headers.try(&.["Status"]?) == "503"
               msg
             end
           end
@@ -520,7 +520,7 @@ module NATS
           select
           when msg = channel.receive?
             if msg
-              unless msg.body.empty? && msg.headers.try(&.["Status"]?) == "503"
+              unless msg.data.empty? && msg.headers.try(&.["Status"]?) == "503"
                 replies << msg
               end
             end
@@ -623,7 +623,7 @@ module NATS
           select
           when msg = channel.receive?
             if msg
-              unless msg.body.empty? && msg.headers.try(&.["Status"]?) == "503"
+              unless msg.data.empty? && msg.headers.try(&.["Status"]?) == "503"
                 replies << msg
               end
             end
@@ -674,7 +674,7 @@ module NATS
           select
           when msg = channel.receive?
             if msg
-              unless msg.body.empty? && msg.headers.try(&.["Status"]?) == "503"
+              unless msg.data.empty? && msg.headers.try(&.["Status"]?) == "503"
                 yield msg
               end
             end
@@ -766,7 +766,7 @@ module NATS
     # reply_subject = "replies.orders.list.customer.123"
     # orders = [] of Order
     # nats.subscribe reply_subject do |msg|
-    #   case result = (Order | Complete).from_json(String.new(msg.body))
+    #   case result = (Order | Complete).from_json(msg.data_string)
     #   in Order
     #     orders << result
     #   in Complete
@@ -803,7 +803,7 @@ module NATS
     # reply_subject = "replies.orders.list.customer.123"
     # orders = [] of Order
     # nats.subscribe reply_subject do |msg|
-    #   case result = (Order | Complete).from_json(String.new(msg.body))
+    #   case result = (Order | Complete).from_json(msg.data_string)
     #   in Order
     #     orders << result
     #   in Complete
@@ -841,7 +841,7 @@ module NATS
     # reply_subject = "replies.orders.list.customer.123"
     # orders = [] of Order
     # nats.subscribe reply_subject do |msg|
-    #   case result = (Order | Complete).from_json(String.new(msg.body))
+    #   case result = (Order | Complete).from_json(msg.data_string)
     #   in Order
     #     orders << result
     #   in Complete

@@ -40,7 +40,7 @@ module NATS::JetStream
         raise Error.new("Did not receive a response from NATS JetStream")
       end
 
-      case parsed = (Consumer | ErrorResponse).from_json String.new(response.body)
+      case parsed = (Consumer | ErrorResponse).from_json response.data_string
       in Consumer
         parsed
       in ErrorResponse
@@ -88,7 +88,7 @@ module NATS::JetStream
     # given stream, yielding to the block if the consumer does not exist
     def info(stream_name : String, name : String, &)
       if consumer_response = @nats.request "$JS.API.CONSUMER.INFO.#{stream_name}.#{name}"
-        case parsed = (Consumer | ErrorResponse).from_json(String.new(consumer_response.body))
+        case parsed = (Consumer | ErrorResponse).from_json(consumer_response.data_string)
         in Consumer
           parsed
         in ErrorResponse
